@@ -22,10 +22,14 @@ const productSchema = new mongoose.Schema({
     },
     color: {
         type: String,
+    },
+    image: {
+        type: String,
+        required: false
     }
-},
-    { timestamps: true } // Date created and updated at
-);
+}, {
+    timestamps: true
+}); // Date created and updated at
 
 //create model from schema
 const Product = mongoose.model('Product', productSchema);

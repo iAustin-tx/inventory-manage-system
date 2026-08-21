@@ -1,13 +1,13 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
-const app = express();
 const dotenv = require('dotenv');
 
+dotenv.config();
+
+const app = express();
 const productRoute = require('./Routes/productroutes');
 const userRoute = require('./Routes/userroutes');
 const connectDB = require('./Config/databaseconfig');
-
-dotenv.config();
 
 app.use(express.json());
 

@@ -1,0 +1,8 @@
+const productCreatedEmailTemplate = ({ name, size, description, price, otp }) => ({
+  subject: 'New Product Created',
+  text: `A new product has been created. Here is your OTP: ${otp}\n\nName: ${name}\nSize: ${size}\nDescription: ${description}\nPrice: ${price}`
+});
+
+module.exports = {
+  productCreatedEmailTemplate
+};

@@ -1,9 +1,6 @@
 const express = require('express');
-//import authentication middleware
 const { protect } = require('../middleware/auth');
-
-//import authorization middleware
-const { authorize } = require('../middleware/roles');
+const upload = require('../middleware/upload');
 
 const router = express.Router(); //
 
@@ -11,9 +8,14 @@ const router = express.Router(); //
 const productController = require('../controllers/productcontroller');
 
 //define the routes
-router.post('/createproduct', protect, authorize('superadmin'), productController.createProduct);
+router.post('/createproduct', protect, productController.createProduct);
+router.post('/createproductwithimage',
+  protect,
+  upload.single('image'),
+  productController.createProductWithImage
+);
 
-router.put('/updateproduct/:id', protect, authorize('superadmin'), productController.updateProduct);
+router.put('/updateproduct/:id', protect, productController.updateProduct);
 router.get('/getproductbyid/:id', protect, productController.getProductById);
 router.get('/getallproducts', protect, productController.getAllProducts);
 
